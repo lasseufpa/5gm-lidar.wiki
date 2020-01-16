@@ -196,22 +196,24 @@ python2 readPCD.py epi_begin epi_end 3D/2D 1/0
 ```
 After running the script above, you should have a folder such as 'obstacles\_new\_3D' with the obstacle matrices inside npz files organized per episode.
 
-## 4. Using Python to process MIMO channels and generate beam-selection outputs
+## 4. Using Python and MatLab to process MIMO channels and generate beam-selection outputs
 
 1.Codebook design
 	
 The codebooks are generated with Matlab (very ugly code, should be later
 ported to Python in clean rewrite). Note that this code utilizes functions from https://github.com/aldebaro/dsp-telecom-book-code, so you should download this repository and run `ak_setPath.m` to make it work properly.
+With MatLab, run:  
 ```
 D:\github\5gm-lidar\matlab\upa_codebook_creation.m
-```
-Assume we ran it twice (changing the number of Nrx and Ntx) to generate:
+```  
+Assume we ran it twice (changing the number of Nrx and Ntx in lines 17 and 18) to generate:
 ```
 >> upa_codebook_creation
 Wrote upa_codebook_16x16_N832.mat
 >> upa_codebook_creation
 Wrote upa_codebook_4x4_N52.mat
 ```
+We used Nrx and Nxt as 16 and 4 in the example.
 
 2.	Generating the equivalent channel gains that depend on the beams:
 
@@ -237,7 +239,7 @@ with the positions of all receivers.
 
 Evaluate the beams:
 ```	
-D:\github\5gm-data>python getBestBeamsFromChannelRays.py
+python getBestBeamsFromChannelRays.py
 ```
 
 This script informs when it ends some statistics and the histogram for each codebook (Tx and Rx). Confirm the statistics match your numLOS and numNLOS
@@ -251,9 +253,9 @@ rx_indices_histogram = [ 0 0 758 0 0 9 528 26 318 454 0 428 0 217 1271 168 52 5 
 
 3. Prune the codebooks based on the statistics (histograms):
 
-At D:\github\5gm-lidar\mimo-matlab, run
+At D:\github\5gm-lidar\matlab, run
 ```
-upa_codebook_prune_unused
+upa_codebook_prune_unused.m
 ```
 to generate 
 ```
@@ -268,9 +270,9 @@ txCodebookInputFileName = 'D:/github/5gm-lidar/matlab/tx_upa_codebook_16x16_N832
 rxCodebookInputFileName = 'D:/github/5gm-lidar/matlab/rx_upa_codebook_4x4_N52_valid.mat'
 ```
 
-4. Run createBeamsOutputsAsNpz.py again
+4. Run getBestBeamsFromChannelRays.py again
 
-Run createBeamsOutputsAsNpz.py again to create final npz’s with smaller codebooks (files in the output folder will be overwritten)
+Run getBestBeamsFromChannelRays.py again to create final npz’s with smaller codebooks (files in the output folder will be overwritten)
 ```
 D:\github\5gm-lidar>python createBeamsOutputsAsNpz.py
 ```
@@ -295,6 +297,15 @@ cd D:\gits\lasse\software\5gm-lidar
 python createBeamsOutputsAsNpz.py
 ```
 This saves file `beams_output.npz` that is the output of the neural nets.
+
+## 5. Running the neural network with the generated inputs and outputs (Beam-Selection):
+1. First, you'll need to convert the obstacles matrices into a single file. For that, run (replacing obstacleMatricesFolder with your obstacle matrices folder):  
+`5gm-lidar> python createInputFromLIDAR.py obstacleMatricesFolder beams_input.npz`  
+  
+It will save beams_input.npz, our neural network input.  
+
+2. Now, you can run the neural network with:
+`5gm-lidar> python classifierTopKBeams.py`  
 
 
 
