@@ -16,7 +16,7 @@ We have the following subtasks:
 
 ### Channel generation  
 
-1. First, you'll need to convert Insite info into a database, for that, you'll need the code found in [this link](https://github.com/lasseufpa/5gm-rwi-simulation).    
+1. First, you'll need to convert Insite info into a database, for that, you'll need the code found in [this link (5gm-rwi-simulation)](https://github.com/lasseufpa/5gm-rwi-simulation).    
 
 It is recommended to rename any episodedata.db previously generated to avoid any info loss.  
 Now, in the cloned folder (5gm-rwi-simulation), run:
@@ -36,7 +36,7 @@ A file episodedata.db was created in the current folder. Move it to its final fo
 
 2. Now, we'll write the ray information as both npz and hdf5 files in the folder ./insitedata. Note that all data is written and if the Tx / Rx pair is not valid, NaN is used.
 
-First, you'll need to have the folder in [this link](https://github.com/lasseufpa/5gm-data).  
+First, you'll need to have the folder in [this link (5gm-data)](https://github.com/lasseufpa/5gm-data).  
 Go to it  
 `cd D:\github\5gm-data`   
 
