@@ -1,3 +1,4 @@
+## Running the neural network with the given input and output
 ### 1. First, you'll need the given network's inputs and outputs, available in the following links:
 Input: https://nextcloud.lasseufpa.org/remote.php/webdav/5GM/LIDAR/GitHub%20files/input_output/beams_input.zip  
 Output: https://nextcloud.lasseufpa.org/remote.php/webdav/5GM/LIDAR/GitHub%20files/input_output/beams_output.zip
