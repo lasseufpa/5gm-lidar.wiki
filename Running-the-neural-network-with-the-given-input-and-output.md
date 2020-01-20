@@ -9,10 +9,10 @@ Output: https://nextcloud.lasseufpa.org/remote.php/webdav/5GM/LIDAR/GitHub%20fil
 ### 3. Execute the neural network running the following:
 `python classifierTopKBeams.py`  
   
-At the end, it'll generate a .txt file with the precisions obtained.
+In the end, it'll generate a .txt file with the precisions obtained.
 
-### 4. In addition, you can alter some parameters of the Neural Network, like number of epochs and filters:
-For epochs, you can alter it in the line 88 of the classifierTopKBeams.py file:
+### 4. In addition, you can alter some parameters of the Neural Network, like the number of epochs and filters:
+For epochs, you can alter it in line 88 of the classifierTopKBeams.py file:
 ```
 85  seed = 7
 86  np.random.seed(seed)
@@ -21,13 +21,13 @@ For epochs, you can alter it in the line 88 of the classifierTopKBeams.py file:
 89  thresholdBelowMax = 6
 ```
   
-For filters, you can alter in the line 177 of the same file, by default, it'll start running with 21 filters:
+For filters, you can alter in line 177 of the same file, by default, it'll start running with 21 filters:
 ```
 177  for NN in range(21, 100, 5):  #Alter here
 178     print('Running with NN = ', NN)
 179     model = Sequential()
 ```
-### 5. To generate curves, for a better observation of results, you can use matplotlib library, an example is given below:
+### 5. (OPTIONAL)To generate curves, for a better observation of results, you can use matplotlib library, an example is given below:
 ```
 287    print(history.history) #This line is already in the code
        k_beams = [5, 10, 30, 50, 100]
