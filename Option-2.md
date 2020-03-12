@@ -201,8 +201,7 @@ After running the script above, you should have a folder such as 'obstacles\_new
 
 1.Codebook design
 	
-The codebooks are generated with Matlab (very ugly code, should be later
-ported to Python in clean rewrite). Note that this code utilizes functions from https://github.com/aldebaro/dsp-telecom-book-code, so you should download this repository and run `ak_setPath.m` to make it work properly.
+The codebooks are generated with Matlab. Note that this code utilizes functions from https://github.com/aldebaro/dsp-telecom-book-code, so you should download this repository and run `ak_setPath.m` to make it work properly.
 With MatLab, run:  
 ```
 D:\github\5gm-lidar\matlab\upa_codebook_creation.m
