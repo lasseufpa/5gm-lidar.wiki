@@ -274,7 +274,7 @@ rxCodebookInputFileName = 'D:/github/5gm-lidar/matlab/rx_upa_codebook_4x4_N52_va
 
 Run getBestBeamsFromChannelRays.py again to create final npz’s with smaller codebooks (files in the output folder will be overwritten)
 ```
-D:\github\5gm-lidar>python createBeamsOutputsAsNpz.py
+D:\github\5gm-lidar>python getBestBeamsFromChannelRays.py
 ```
 Note the new histograms do not have zeros:
 ```
