@@ -17,11 +17,12 @@ We have the following subtasks:
 
 ### Channel generation  
 
-1. First, you'll need to convert Insite info into a database, for that, you'll need the code found in [this link (5gm-rwi-simulation)](https://github.com/lasseufpa/5gm-rwi-simulation).    
+1. First, you'll need to convert Insite info into a database, for that, you'll need the code found in [this link (5gm-data)](https://github.com/lasseufpa/5gm-data).    
 
 It is recommended to rename any episodedata.db previously generated to avoid any info loss.  
-Now, in the cloned folder (5gm-rwi-simulation), run:
+Now, in the cloned folder (5gm-data), run:
 
+`cd 5gm-data`
 `python todb.py D:\insitedata\noOverlappingTx4m_s1130`  
 
 In the end, you'll know how many episodes were processed and should take note of that because it will be requested, using the provided data it should look like:
@@ -37,11 +38,7 @@ A file episodedata.db was created in the current folder. Move it to its final fo
 
 2. Now, we'll write the ray information as both npz and hdf5 files in the folder ./insitedata. Note that all data is written and if the Tx / Rx pair is not valid, NaN is used.
 
-First, you'll need to have the folder in [this link (5gm-data)](https://github.com/lasseufpa/5gm-data).  
-Go to it  
-`cd D:\github\5gm-data`   
-
-Copy the episodedata.db to the current folder or create a symbolic link, maybe you have different .db files:
+Make sure the episodedata.db is in the current folder, maybe you have different .db files:
 ```
 D:\github\5gm-data>dir *.db
  O volume na unidade D é Data
