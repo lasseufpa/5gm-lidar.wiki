@@ -1,9 +1,7 @@
 ## Generate the data and the neural network input and output
-### To generate the inputs and outputs you'll need the InSite's and Blensor's results, given below:
+### To generate the inputs and outputs you'll need the InSite's (noOverlappingTx4m_s1130) and Blensor's results (blensor_scans), given below:
 
-Insite Simulation: https://nextcloud.lasseufpa.org/s/4KiZpPmCAgpgMr8
-
-Blensor Scans: https://nextcloud.lasseufpa.org/s/rXBcagTyWoyJm8a
+https://nextcloud.lasseufpa.org/apps/files/?dir=/5GM/LIDAR/NeuralNetwork_files/insite_and_blensor&fileid=395670
 
 ## 1. How to convert InSite into MIMO channels  
 
