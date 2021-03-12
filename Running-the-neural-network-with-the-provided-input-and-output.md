@@ -1,7 +1,7 @@
 ### 1. First, you'll need the given network's inputs and outputs, available in the following links:
 Input: https://nextcloud.lasseufpa.org/s/fwGaScH85beoBj4
 
-Output: https://nextcloud.lasseufpa.org/s/mcEokd4CgoFdAb6
+Output: https://nextcloud.lasseufpa.org/s/E2Zd7rXSRzDsmkm
 
 ### 2. Unzip both files and move the .npz to the folder with the cloned codes:
 `mv beams_input.npz D:\github\5gm-lidar`  
