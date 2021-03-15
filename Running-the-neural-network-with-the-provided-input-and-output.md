@@ -35,12 +35,12 @@ For filters, you can alter in line 177 of the same file, by default, it'll start
        accuracy = []
        for i in x:
            if i == 5:
-               i = 'k'
-           y_simb.append(history.history["top_"+i+"_accuracy"])
+               i = 'k_categorical'
+           y_simb.append(history.history["top_"+str(i)+"_accuracy"])
        fig, ax = plt.subplots()
        ax.plot(k_beams, accuracy)
        ax.set(xlabel='Top-K', ylabel='Accuracy',
-            title='5gm-lidar')
+            title='5gm-lidar '+ str(NN))
        ax.grid()
        fig.savefig("accuracy.png")
        plt.show()
