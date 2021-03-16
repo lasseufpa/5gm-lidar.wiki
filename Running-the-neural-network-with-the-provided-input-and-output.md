@@ -31,19 +31,22 @@ For filters, you can alter in line 177 of the same file, by default, it'll start
 ### 5. (OPTIONAL)To generate curves, for a better observation of results, you can use matplotlib library, an example is given below:
 ```
 287    print(history.history) #This line is already in the code
+       model.save("./pesos/LIDAR"+str(NN))
+       print('Save model NN:'+str(NN))
        k_beams = [5, 10, 30, 50, 100]
-       accuracy = []
-       for i in x:
-           if i == 5:
-               i = 'k_categorical'
-           y_simb.append(history.history["top_"+str(i)+"_accuracy"])
+       epochsk = range(1,epochs+1,1)
        fig, ax = plt.subplots()
-       ax.plot(k_beams, accuracy)
-       ax.set(xlabel='Top-K', ylabel='Accuracy',
-            title='5gm-lidar '+ str(NN))
+       for i in k_beams:
+           labelk = 'top_' + str(i)
+           if i ==5:
+               i = 'k_categorical'
+           ax.plot(epochsk,history.history["top_"+str(i)+"_accuracy"], label = labelk)
+       ax.set(xlabel='Epochs', ylabel='Accuracy',
+           title='5gm-lidar '+ str(NN))
        ax.grid()
-       fig.savefig("accuracy.png")
-       plt.show()
+       plt.legend()
+       fig.savefig("./plots/accuracy_"+str(NN)+".png")
+       #plt.show()
 288    f.write(str(history.history)) #This line is already in the code
 ``` 
   
